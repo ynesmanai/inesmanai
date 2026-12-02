@@ -184,11 +184,11 @@ p4d:["Compagne IA dédiée au gaming et au code, transformée d'une application 
 p4p:["Node.js, Express, API Gemini, HTML, CSS, JavaScript|Interface RPG / animé (anneau astral, lucioles, rendu Markdown et blocs de code avec copie)|Clé API protégée côté serveur (.env), gestion des timeouts et basculement automatique entre modèles","Node.js, Express, Gemini API, HTML, CSS, JavaScript|RPG/anime-inspired interface (astral ring, fireflies, Markdown and copyable code blocks)|API key protected server-side (.env), timeout handling and automatic model fallback"],
 p5c:["Java · Application assistée par IA","Java · AI-assisted application"],p5t:["NextHire","NextHire"],
 p5d:["Projet étudiant : application Java orientée emploi, autour des étudiants, des offres d'emploi et de l'assistance IA à la correction des CV.","Student project: Java job-oriented application built around students, job offers and AI-assisted CV correction."],
-p5p:["À compléter : architecture, captures d'écran et lien du dépôt","To complete: architecture, screenshots and repository link"],
-p6c:["Développement web","Web Development"],p6t:["Challenge Hub","Challenge Hub"],
-p6d:["Site web déployé, connu sous le nom Challenge Hub.","Deployed website known as Challenge Hub."],
-p6p:["À compléter : capture d'écran et lien de démonstration","To complete: screenshot and demo link"]};
-const P=[{id:"p1",cat:"data bi",cls:"big"},{id:"p2",cat:"data bi",cls:"steam"},{id:"p3",cat:"bi"},{id:"p4",cat:"ai dev"},{id:"p5",cat:"ai dev"},{id:"p6",cat:"dev"}];
+p5p:["Java 21, JavaFX 21, MySQL, iTextPDF & API Gemini|Gestion des profils candidats/recruteurs, création et export PDF de CV, suivi des candidatures|Assistant IA intégré (analyse de CV, préparation d'entretien) & interface bilingue FR/EN","Java 21, JavaFX 21, MySQL, iTextPDF & Gemini API|Candidate/recruiter profiles, CV builder with PDF export, application tracking|Built-in AI assistant (CV review, interview prep) & bilingual FR/EN interface"],
+p6c:["Data & Business Analytics · Jeu Interactif","Data & Business Analytics · Interactive Game"],p6t:["The Data Detective","The Data Detective"],
+p6d:["Jeu d'enquête interactif où vous incarnez un Data & Business Analyst chargé de résoudre des crises financières d'entreprise à partir de dashboards BI, journaux comptables et rapports internes.","Interactive investigation game where you play as a Data & Business Analyst solving corporate financial crises using BI dashboards, ledgers, and internal reports."],
+p6p:["React 19, TypeScript, Vite, visualisations SVG sur mesure & interface bilingue FR/EN|3 affaires complètes (NovaRetail, MediCloud SaaS, Veloce Logistics) avec filtrage par segment|Tableau d'indices interactif, effets sonores Web Audio, verdict exécutif et notation","React 19, TypeScript, Vite, custom SVG charts & bilingual FR/EN interface|3 complete cases (NovaRetail, MediCloud SaaS, Veloce Logistics) with segment filtering|Interactive evidence board, Web Audio SFX, executive verdict & scoring"]};
+const P=[{id:"p1",cat:"data bi",cls:"big"},{id:"p2",cat:"data bi",cls:"steam"},{id:"p3",cat:"bi"},{id:"p4",cat:"ai dev"},{id:"p5",cat:"ai dev"},{id:"p6",cat:"data bi dev"}];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let L=0,safe=(f,d)=>{try{return f()}catch(e){return d}};
 const tr=k=>I[k][L];
@@ -209,6 +209,8 @@ if(id=="p2"){v=`<h4>${tr("re")}</h4><div class="bar" role="img" aria-label="11 3
 <img src="images/steam-dashboard-1.png" alt="${L?"Power BI dashboard, page 1":"Dashboard Power BI, page 1"}" loading="lazy" style="width:100%;margin-top:20px;border:1px solid var(--line);border-radius:4px"><img src="images/steam-dashboard-2.png" alt="${L?"Power BI dashboard, page 2":"Dashboard Power BI, page 2"}" loading="lazy" style="width:100%;margin-top:12px;border:1px solid var(--line);border-radius:4px"><img src="images/steam-dashboard-3.png" alt="${L?"Power BI dashboard, page 3":"Dashboard Power BI, page 3"}" loading="lazy" style="width:100%;margin-top:12px;border:1px solid var(--line);border-radius:4px">`}
 if(id=="p3"){v=`<p style="margin:20px 0"><button class="btn p" id="rs">${tr("rb")}</button></p>`}
 if(id=="p4"){v=`<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="https://chatbot-nimmy.onrender.com/" target="_blank" rel="noopener">${L?"Live Demo":"Tester en direct"}</a><a class="btn" href="https://github.com/ynesmanai/chatbot-nimmy" target="_blank" rel="noopener">${L?"View on GitHub":"Voir sur GitHub"}</a></p>`}
+if(id=="p5"){v=`<p style="margin-top:20px"><a class="btn p" href="https://github.com/ynesmanai/JobPrep-Platform" target="_blank" rel="noopener">${L?"View on GitHub":"Voir sur GitHub"}</a></p>`}
+if(id=="p6"){v=`<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="https://ynesmanai.github.io/The-data-detective/" target="_blank" rel="noopener">${L?"Play Live Demo":"Tester en direct"}</a><a class="btn" href="https://github.com/ynesmanai/The-data-detective" target="_blank" rel="noopener">${L?"View on GitHub":"Voir sur GitHub"}</a></p>`}
 $("#db").innerHTML=`<span class="k">${tr(id+"c")}</span><h3 id="dt">${tr(id+"t")}</h3><p>${tr(id+"d")}</p>${v}<ul>${pts}</ul>`;$("#cl").textContent=tr("close");$("#dg").showModal();const rs=$("#rs");if(rs)rs.onclick=()=>openDoc("documents/etude-comparative-bi.pdf",tr("rn"));$("#cl").focus()}
 const docs={};
 async function openDoc(file,title){const d=$("#rd"),box=$("#rp");box.innerHTML="";$("#rc").textContent=tr("close");$("#rn").textContent=title;d.showModal();d.scrollTop=0;
@@ -222,11 +224,13 @@ const dpr=Math.min(window.devicePixelRatio||1,2);
 for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),b=pg.getViewport({scale:1}),sc=(box.clientWidth-24)/b.width,vp=pg.getViewport({scale:sc*dpr}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width="100%";box.append(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}}
 catch(e){delete docs[file];box.innerHTML="";m.textContent=tr("lerr")+" ["+(e&&e.code||(e&&e.type==="error"?"script":e&&e.name)||"erreur")+"]";box.append(m)}}
 const C=[
+{t:"Business Analysis Fundamentals",m:["Microsoft · Coursera · novembre 2026","Microsoft · Coursera · November 2026"],f:"documents/certificat-microsoft-business-analysis.pdf",v:"https://coursera.org/verify/K3GMZPRN00EA"},
 {t:"Python for Data Science, AI & Development",m:["IBM · Coursera · décembre 2025","IBM · Coursera · December 2025"],f:"documents/certificat-ibm-python-data-science.pdf",v:"https://www.coursera.org/verify/SSP1VRAQLQDC"},
 {t:"Generative AI: Prompt Engineering Basics",m:["IBM · Coursera · juin 2026","IBM · Coursera · June 2026"],f:"documents/certificat-ibm-prompt-engineering.pdf",v:"https://www.coursera.org/verify/FXAD8ZWOSIID"},
-{t:"EF SET English Certificate",m:["Niveau C2 (72/100) · octobre 2026","Level C2 (72/100) · October 2026"],f:"documents/certificat-ef-set-anglais.pdf",v:"https://cert.efset.org/wQJutp"}];
+{t:"EF SET English Certificate",m:["Niveau C2 (72/100) · octobre 2026","Level C2 (72/100) · October 2026"],f:"documents/certificat-ef-set-anglais.pdf",v:"https://cert.efset.org/wQJutp"},
+{t:"HSK Level 1 — Chinese Proficiency Test",m:["Score 181/200 · septembre 2026","Score 181/200 · September 2026"],f:"images/certificat-hsk1.jpg"}];
 function renderCerts(){const u=$("#certs");u.innerHTML="";C.forEach(c=>{const li=document.createElement("li");
-li.innerHTML=`<span>${c.t}<span class="m">${c.m[L]}</span></span><span class="acts"><button class="sm">${tr("vb")}</button><a class="btn sm" href="${c.v}" target="_blank" rel="noopener">${tr("vf")}</a></span>`;
+li.innerHTML=`<span>${c.t}<span class="m">${c.m[L]}</span></span><span class="acts"><button class="sm">${tr("vb")}</button>${c.v?`<a class="btn sm" href="${c.v}" target="_blank" rel="noopener">${tr("vf")}</a>`:""}</span>`;
 li.querySelector("button").onclick=()=>openDoc(c.f,c.t);u.append(li)})}
 const M=[["images/lina-fusayfisa.jpg","pm1"],["images/fusayfisa-couverture.jpg","pm2"]];
 function renderPub(){const b=$("#pubm");b.innerHTML="";M.forEach(([f,k])=>{const x=document.createElement("button");x.setAttribute("aria-label",tr(k));x.innerHTML=`<img src="${f}" alt="${tr(k)}" loading="lazy">`;x.onclick=()=>openDoc(f,tr(k));b.append(x)})}
